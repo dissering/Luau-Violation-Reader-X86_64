@@ -19,6 +19,16 @@ page:
 
 No installer, DLLs, or injection required.
 
+## Build from source
+
+Requirements: Rust 1.77+ on Windows x86-64 with the MSVC toolchain.
+
+```
+cargo build --release --offline
+```
+
+The binary is written to `target\release\luau-violation-reader.exe`.
+
 ## Usage
 
 1. Start the Elixir game client and wait until you are in a game.

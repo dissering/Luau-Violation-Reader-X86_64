@@ -1,0 +1,10 @@
+[package]
+name = "luau-violation-reader"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.77"
+description = "Read-only Luau security-bit reader for the Elixir game client"
+
+[profile.release]
+opt-level = 2
+panic = "abort"
