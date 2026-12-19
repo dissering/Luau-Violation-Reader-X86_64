@@ -7,27 +7,24 @@ PaperNikky.
 
 ## Download
 
-Get the latest Windows x86-64 files from the
+Get the latest Windows x86-64 executable from the
 [Releases](https://github.com/dissering/Luau-Violation-Reader-X86_64/releases/latest)
 page:
 
 - `luau-violation-reader.exe`
-- `run-luau-violation-reader.cmd`
 
-Put both files in the same folder. No installer, DLLs, or injection required.
+No installer, DLLs, launcher, or injection required.
 
 ## Usage
 
 1. Start the Elixir game client and wait until you are in a game.
-2. Double-click `run-luau-violation-reader.cmd`.
+2. Double-click `luau-violation-reader.exe`.
 
-The launcher copies the reader to `%LOCALAPPDATA%\LuauViolationReader` and runs
-it there, so it works even when the downloaded files are in a sandboxed folder
-such as Downloads. Keep the terminal window open; press Ctrl+C to stop. If the
-reader exits with an error, the window stays open so the message can be read.
-
-Running `luau-violation-reader.exe` directly also works from a normal folder
-such as Documents or `%TEMP%`.
+The exe opens its own terminal window. When started from a restricted folder
+such as Downloads, it copies itself to `%LOCALAPPDATA%\LuauViolationReader` and
+relaunches there automatically so it can read the game process. Keep the
+terminal window open; press Ctrl+C to stop. If the reader exits with an error,
+the window stays open until you press Enter so the message can be read.
 
 It finds `ElixirGameClient.exe` automatically and prints once per second:
 
@@ -55,9 +52,9 @@ The binary is written to `target\release\luau-violation-reader.exe`.
   (version code 25104), mapped `libroblox.so`.
 - Only requests `PROCESS_VM_READ | PROCESS_QUERY_INFORMATION`; never writes to
   or calls into the game.
-- `OpenProcess(...) failed (5)` means the reader was started directly from a
-  sandboxed or restricted folder. Use `run-luau-violation-reader.cmd` or move
-  the exe to a normal folder such as Documents or `%TEMP%`.
+- `OpenProcess(...) failed (5)` means the reader was started directly in a
+  restricted folder and could not relaunch into `%LOCALAPPDATA%`; close any
+  running copy and try again, or move the exe to Documents or `%TEMP%`.
 - When Elixir updates its client build, offsets need updating.
 
 ## Credits

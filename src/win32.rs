@@ -22,10 +22,13 @@ pub const PAGE_NOACCESS: Dword = 0x01;
 pub const PAGE_GUARD: Dword = 0x100;
 
 pub const MAX_PATH: usize = 260;
+pub const STD_INPUT_HANDLE: Dword = -10i32 as Dword;
 
 #[link(name = "kernel32")]
 extern "system" {
     pub fn GetLastError() -> Dword;
+    pub fn GetStdHandle(handle: Dword) -> Handle;
+    pub fn GetConsoleMode(console: Handle, mode: *mut Dword) -> Bool;
     pub fn CloseHandle(handle: Handle) -> Bool;
     pub fn OpenProcess(access: Dword, inherit: Bool, pid: Dword) -> Handle;
     pub fn ReadProcessMemory(
@@ -53,6 +56,15 @@ pub fn last_error() -> u32 {
 
 pub fn sleep_ms(milliseconds: u32) {
     unsafe { Sleep(milliseconds) };
+}
+
+pub fn stdin_is_console() -> bool {
+    let handle = unsafe { GetStdHandle(STD_INPUT_HANDLE) };
+    if handle.is_null() || handle == INVALID_HANDLE_VALUE {
+        return false;
+    }
+    let mut mode = 0;
+    unsafe { GetConsoleMode(handle, &mut mode) != 0 }
 }
 
 pub struct OwnedHandle(Handle);
