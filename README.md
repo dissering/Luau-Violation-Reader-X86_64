@@ -7,18 +7,27 @@ PaperNikky.
 
 ## Download
 
-Get the compiled Windows x86-64 executable from the
+Get the latest Windows x86-64 files from the
 [Releases](https://github.com/dissering/Luau-Violation-Reader-X86_64/releases/latest)
 page:
 
 - `luau-violation-reader.exe`
+- `run-luau-violation-reader.cmd`
 
-No installer, DLLs, or injection required.
+Put both files in the same folder. No installer, DLLs, or injection required.
 
 ## Usage
 
 1. Start the Elixir game client and wait until you are in a game.
-2. Run `luau-violation-reader.exe`.
+2. Double-click `run-luau-violation-reader.cmd`.
+
+The launcher copies the reader to `%LOCALAPPDATA%\LuauViolationReader` and runs
+it there, so it works even when the downloaded files are in a sandboxed folder
+such as Downloads. Keep the terminal window open; press Ctrl+C to stop. If the
+reader exits with an error, the window stays open so the message can be read.
+
+Running `luau-violation-reader.exe` directly also works from a normal folder
+such as Documents or `%TEMP%`.
 
 It finds `ElixirGameClient.exe` automatically and prints once per second:
 
@@ -46,9 +55,9 @@ The binary is written to `target\release\luau-violation-reader.exe`.
   (version code 25104), mapped `libroblox.so`.
 - Only requests `PROCESS_VM_READ | PROCESS_QUERY_INFORMATION`; never writes to
   or calls into the game.
-- `OpenProcess(...) failed (5)` means the reader is running from a sandboxed or
-  restricted folder. Move the exe to a normal folder such as `Documents` or
-  `%TEMP%` and run it there.
+- `OpenProcess(...) failed (5)` means the reader was started directly from a
+  sandboxed or restricted folder. Use `run-luau-violation-reader.cmd` or move
+  the exe to a normal folder such as Documents or `%TEMP%`.
 - When Elixir updates its client build, offsets need updating.
 
 ## Credits
