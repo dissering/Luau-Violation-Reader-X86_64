@@ -8,32 +8,6 @@ Read-only external reader that reports the Luau security-bit mask inside the **E
 > [!IMPORTANT]
 > Need help or found a bug? Reach out on Discord: `dissering`, on GitHub: [dissering](https://github.com/dissering), or via the repository: [dissering/Luau-Violation-Reader-X86_64](https://github.com/dissering/Luau-Violation-Reader-X86_64).
 
-## Alert legend
-
-| Alert | Color | Best used for |
-| --- | --- | --- |
-| `[!NOTE]` | Blue | General context or background info |
-| `[!TIP]` | Green | Helpful advice, shortcuts, or best practices |
-| `[!IMPORTANT]` | Purple | Crucial information required to succeed |
-| `[!WARNING]` | Yellow | Urgent info to avoid potential issues |
-| `[!CAUTION]` | Red | Dangerous actions or data-loss risks |
-
-```markdown
-> [!NOTE]
-> General context or background info
-
-> [!TIP]
-> Helpful advice, shortcuts, or best practices
-
-> [!IMPORTANT]
-> Crucial information required to succeed
-
-> [!WARNING]
-> Urgent info to avoid potential issues
-
-> [!CAUTION]
-> Dangerous actions or data-loss risks
-```
 
 ## At a glance
 
